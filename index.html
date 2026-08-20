@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Message 🥂</title>
+    <style>
+        /* --- 1. Boring Start Screen --- */
+        #boring-screen {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: #ffffff; font-family: 'Times New Roman', serif;
+            color: #333; padding: 40px; z-index: 999;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.8s ease;
+        }
+        .boring-box {
+            max-width: 600px; width: 100%; border: 1px solid #ccc;
+            padding: 25px; background-color: #f9f9f9;
+        }
+        .boring-box h2 { font-size: 18px; color: #555; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+        .boring-btn { margin-top: 20px; padding: 6px 14px; font-size: 13px; background-color: #e0e0e0; border: 1px solid #adadad; cursor: pointer; }
+
+        /* --- 2. Sleek Attitude Dark Theme --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; overflow: hidden; background-color: #050505; }
+
+        #main-content {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(135deg, #050505 0%, #121212 50%, #050505 100%);
+            display: flex; justify-content: center; align-items: center; text-align: center;
+            opacity: 0; pointer-events: none; transition: opacity 1.5s ease-in-out;
+        }
+        #main-content.active { opacity: 1; pointer-events: auto; }
+
+        #text-container {
+            width: 90%; max-width: 650px; padding: 30px 20px;
+            background: rgba(18, 18, 18, 0.85); backdrop-filter: blur(12px);
+            border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+            display: flex; justify-content: center; align-items: center;
+        }
+        #text-box {
+            font-weight: bold; color: #ffffff;
+            font-size: 20px; line-height: 1.5;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+            opacity: 0; transition: opacity 1.2s ease-in-out;
+            white-space: normal; word-wrap: break-word;
+            width: 100%; text-align: center;
+        }
+        #text-box.visible { opacity: 1; }
+
+        .element { position: absolute; top: -10vh; font-size: 22px; animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(110vh); } }
+    </style>
+</head>
+<body>
+
+    <div id="boring-screen">
+        <div class="boring-box">
+            <h2>System Message</h2>
+            <p>Document: Archive_File.txt</p>
+            <p>Click below to open the file content.</p>
+            <button class="boring-btn" onclick="revealSurprise()">Open File</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <audio id="bg-music" src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" preload="auto" loop></audio>
+        <div id="hearts-container"></div>
+        <div id="text-container">
+            <div id="text-box"></div>
+        </div>
+    </div>
+
+    <script>
+        const lines = [
+            "Today is August 21... 🥂",
+            "It's your special day.",
+            "Wishing you a very Happy Birthday. ✨",
+            "May this new year bring peace and success to you.",
+            "As time passes...",
+            "Some memories come back on their own.",
+            "You might remember what I said before...",
+            "I never force relationships.",
+            "And when you chose to leave...",
+            "You reminded me of those exact words.",
+            "I didn't beg you to stay.",
+            "I protected my self-respect...",
+            "And gladly let you walk away.",
+            "Now, sitting alone and thinking...",
+            "You realize what you've actually lost.",
+            "I still stand like a rock on my truth.",
+            "The only difference is...",
+            "You broke your promises for someone else.",
+            "As fading days show your reality...",
+            "Real regret begins.",
+            "You lost a rare, unblemished soul.",
+            "That emptiness in your new world...",
+            "Will always haunt you.",
+            "Knowing you destroyed your own asset.",
+            "But that realization is useless now.",
+            "My self-respect isn't cheap.",
+            "My doors are closed forever.",
+            "Stay settled in your new world.",
+            "Happy Birthday... 🖤"
+        ];
+
+        function revealSurprise() {
+            document.getElementById('boring-screen').style.opacity = '0';
+            setTimeout(() => document.getElementById('boring-screen').style.display = 'none', 800);
+            document.getElementById('main-content').classList.add('active');
+            const bgMusic = document.getElementById('bg-music');
+            if (bgMusic) bgMusic.play().catch(e => console.log(e));
+            createFallingElements();
+            startTextAnimation();
+        }
+
+        function createFallingElements() {
+            const container = document.getElementById('hearts-container');
+            const icons = ['🥂', '🖤', '⚡', '✨', '⭐', '♠️'];
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.classList.add('element');
+                el.innerText = icons[Math.floor(Math.random() * icons.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                container.appendChild(el);
+                setTimeout(() => el.remove(), 7000);
+            }, 600);
+        }
+
+        let currentLineIndex = 0;
+        function startTextAnimation() {
+            const textBox = document.getElementById('text-box');
+            function showNextLine() {
+                if (currentLineIndex < lines.length) {
+                    textBox.innerText = lines[currentLineIndex];
+                    textBox.classList.add('visible');
+
+                    if (currentLineIndex === lines.length - 1) {
+                        return;
+                    }
+
+                    setTimeout(() => {
+                        textBox.classList.remove('visible');
+                        setTimeout(() => { currentLineIndex++; showNextLine(); }, 1800);
+                    }, 4500);
+                }
+            }
+            showNextLine();
+        }
+    </script>
+</body>
+</html>
+
